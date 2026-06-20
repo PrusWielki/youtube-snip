@@ -5,10 +5,13 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "format": "prettier --write \"extension/**/*.{js,html,css,json}\" \"docs/**/*.md\" \"*.js\" \"*.json\" \"*.md\""
+    "format": "prettier --write \"extension/**/*.{js,html,css,json}\" \"docs/**/*.md\" \"*.js\" \"*.json\" \"*.md\"",
+    "lint": "web-ext lint --source-dir extension",
+    "build": "web-ext build --source-dir extension --artifacts-dir dist --overwrite-dest"
   },
   "devDependencies": {
-    "prettier": "^3.2.5"
+    "prettier": "^3.2.5",
+    "web-ext": "^10.4.0"
   },
   "private": true
 }
