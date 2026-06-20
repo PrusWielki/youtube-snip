@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "format": "prettier --write \"extension/**/*.{js,html,css}\" \"docs/**/*.md\" \"*.js\" \"*.json\" \"*.md\""
+    "format": "prettier --write \"extension/**/*.{js,html,css,json}\" \"docs/**/*.md\" \"*.js\" \"*.json\" \"*.md\""
   },
   "devDependencies": {
     "prettier": "^3.2.5"

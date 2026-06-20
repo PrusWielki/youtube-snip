@@ -113,9 +113,22 @@ async function renderSnippets() {
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z" />
         </svg>
         <p class="empty-title">Queue is empty</p>
-        <p class="empty-desc">${activeVideoId ? 'Press <kbd class="inline-kbd">Ctrl+Shift+Y</kbd> on the page to clip transcripts.' : "Open a YouTube video to begin snipping."}</p>
+        <p class="empty-desc"></p>
       </div>
     `;
+    const emptyDesc = listContainer.querySelector(".empty-desc");
+    if (activeVideoId) {
+      const kbd = document.createElement("kbd");
+      kbd.className = "inline-kbd";
+      kbd.textContent = "Ctrl+Shift+Y";
+      emptyDesc.textContent = "Press ";
+      emptyDesc.appendChild(kbd);
+      emptyDesc.appendChild(
+        document.createTextNode(" on the page to clip transcripts."),
+      );
+    } else {
+      emptyDesc.textContent = "Open a YouTube video to begin snipping.";
+    }
     exportBtn.classList.add("disabled");
     exportBtn.disabled = true;
     clearBtn.style.display = "none";
@@ -137,24 +150,35 @@ async function renderSnippets() {
 
     card.innerHTML = `
       <div class="snippet-card-header">
-        <a href="#" class="snippet-time" data-time="${snip.start}">${snip.timestamp}</a>
-        <button class="delete-btn" data-created="${snip.createdAt}">
+        <a href="#" class="snippet-time"></a>
+        <button class="delete-btn">
           <svg class="delete-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div class="snippet-text">${escapeHtml(snip.text)}</div>
+      <div class="snippet-text"></div>
     `;
 
+    // Populate dynamic text safely
+    const timeLink = card.querySelector(".snippet-time");
+    timeLink.textContent = snip.timestamp;
+    timeLink.dataset.time = snip.start;
+
+    const deleteBtn = card.querySelector(".delete-btn");
+    deleteBtn.dataset.created = snip.createdAt;
+
+    const textDiv = card.querySelector(".snippet-text");
+    textDiv.textContent = snip.text;
+
     // Seek to timestamp on click
-    card.querySelector(".snippet-time").addEventListener("click", (e) => {
+    timeLink.addEventListener("click", (e) => {
       e.preventDefault();
       seekToVideoTime(snip.start);
     });
 
     // Delete snippet on click
-    card.querySelector(".delete-btn").addEventListener("click", async (e) => {
+    deleteBtn.addEventListener("click", async (e) => {
       const created = parseInt(e.currentTarget.dataset.created);
       await deleteSnippet(created);
       await renderSnippets();

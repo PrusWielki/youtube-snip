@@ -11,3 +11,7 @@ yarn-error.log*
 # Operating System
 .DS_Store
 Thumbs.db
+
+# Build/Package Artifacts
+dist/
+web-ext-artifacts/

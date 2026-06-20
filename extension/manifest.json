@@ -3,13 +3,8 @@
   "name": "YouTube Snip",
   "version": "1.0.0",
   "description": "Snip YouTube video transcripts directly into your Obsidian Vault",
-  "permissions": [
-    "storage",
-    "activeTab"
-  ],
-  "host_permissions": [
-    "https://*.youtube.com/*"
-  ],
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://*.youtube.com/*"],
   "action": {
     "default_popup": "popup.html",
     "default_icon": "icon.svg"
@@ -39,13 +34,14 @@
     }
   ],
   "externally_connectable": {
-    "ids": [
-      "tridactyl@cmcaine.co.uk"
-    ]
+    "ids": ["tridactyl@cmcaine.co.uk"]
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "youtube-snip@patryk.local"
+      "id": "youtube-snip@patryk.local",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   }
 }
