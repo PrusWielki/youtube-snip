@@ -1,6 +1,6 @@
 # YouTube Snip
 
-A private Firefox extension and background helper designed to snip YouTube video transcripts directly into your local Obsidian vault in kebab-case markdown notes.
+A Firefox extension and background helper designed to snip YouTube video transcripts directly into your local Obsidian vault in kebab-case markdown notes.
 
 ## Quick Documentation Links
 
@@ -15,3 +15,25 @@ A private Firefox extension and background helper designed to snip YouTube video
 - **Editable Vault Paths**: Configure target folders dynamically inside the extension popup settings page.
 - **Wikilinked Metadata**: Generates YAML frontmatter with date, link, and channel author wrapped in `[[]]`.
 - **Append & Overwrite Modes**: Supports adding new clips directly onto existing notes cleanly.
+
+## Development & Packaging
+
+If you want to modify or package the extension from source:
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Format code:
+   ```bash
+   npm run format
+   ```
+3. Lint extension for AMO compliance:
+   ```bash
+   npm run lint
+   ```
+4. Package extension to a zip file:
+   ```bash
+   npm run build
+   ```
+   The packaged file will be saved in `dist/youtube_snip-1.0.0.zip` ready for publishing.
