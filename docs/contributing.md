@@ -41,3 +41,8 @@ We enforce the use of **Conventional Commits** written in **entirely lowercase**
    ```bash
    npm run lint
    ```
+3. **Packaging**: To package the extension for publishing to AMO, run:
+   ```bash
+   npm run build
+   ```
+   This generates a zip file at `dist/youtube_snip-1.0.0.zip` ready for store uploads.

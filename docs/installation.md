@@ -1,15 +1,22 @@
 # Installation Guide
 
-## 1. Load the Extension in Firefox
+## 1. Install the Firefox Extension
 
-This extension is built for private use and can be loaded as a temporary addon:
+### Option A: Official Firefox Add-ons Store (Recommended)
 
-1. Open Firefox and go to `about:debugging`.
+Once the extension is published, you can install it directly from the Firefox Add-ons store. This ensures you get automatic updates whenever a new version is released.
+_(Link will be available here once approved on AMO)_
+
+### Option B: Manual / Developer Mode (Temporary)
+
+If you want to run the extension locally or test custom changes:
+
+1. Open Firefox and navigate to `about:debugging`.
 2. Click on **"This Firefox"** in the left sidebar.
 3. Click **"Load Temporary Add-on..."**.
-4. Navigate to your local `youtube-snip/extension/` folder and select [manifest.json](../extension/manifest.json).
+4. Select [manifest.json](../extension/manifest.json) from the `extension/` directory.
 
-_Note: Temporary extensions are unloaded when Firefox restarts. To keep it permanently, you can sign it as an `.xpi` file or run Firefox developer/nightly editions with signature enforcement disabled._
+_Note: Temporary extensions are automatically unloaded when Firefox restarts. For permanent local installation, you can package and self-sign the extension._
 
 ## 2. Managing the Background Helper Server
 
