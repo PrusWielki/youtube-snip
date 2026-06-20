@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <!-- Background circle -->
+  <rect width="48" height="48" rx="10" fill="#18181b" />
+  <!-- Subtle border -->
+  <rect width="46" height="46" x="1" y="1" rx="9" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />
+  <!-- Glossy overlay -->
+  <rect width="48" height="48" rx="10" fill="url(#glow)" opacity="0.08" />
+  
+  <!-- Play button styled with gradients -->
+  <path d="M20 16.5l13 7.5-13 7.5v-15z" fill="url(#glow)" filter="url(#shadow)"/>
+  
+  <!-- Snipping bracket lines (looks like crop marks) -->
+  <path d="M14 18v-4h4" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+  <path d="M34 30v4h-4" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+</svg>

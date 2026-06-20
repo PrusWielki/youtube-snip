@@ -1,0 +1,14 @@
+{
+  "name": "youtube-snip",
+  "version": "1.0.0",
+  "description": "Firefox extension and helper server to snip transcripts directly into Obsidian",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "format": "prettier --write \"extension/**/*.{js,html,css}\" \"docs/**/*.md\" \"*.js\" \"*.json\" \"*.md\""
+  },
+  "devDependencies": {
+    "prettier": "^3.2.5"
+  },
+  "private": true
+}
