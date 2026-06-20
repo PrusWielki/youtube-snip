@@ -7,6 +7,7 @@ A Firefox extension and background helper designed to snip YouTube video transcr
 - 🚀 **[Installation & Setup](docs/installation.md)**: Addon installation and managing the background `systemd` service.
 - ⌨️ **[Shortcuts & Tridactyl](docs/shortcuts.md)**: Hotkeys and Vim-bindings integration.
 - ⚙️ **[Technical Details](docs/technical.md)**: Vault configs, directory settings, and frontmatter syntax.
+- 🤝 **[Contributing Guide](docs/contributing.md)**: Commit message style and coding standards.
 
 ## Feature Overview
 
