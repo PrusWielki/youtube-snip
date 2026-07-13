@@ -310,6 +310,7 @@ async function initSettings() {
   const defaults = {
     windowSeconds: 15,
     expandToSentences: true,
+    mediaKeySnipEnabled: true,
     exportMode: "overwrite",
     serverPort: 27125,
     subfolder: "notes/book-notes/records",
@@ -320,6 +321,7 @@ async function initSettings() {
   // Set initial form values
   form.windowSeconds.value = settings.windowSeconds;
   form.expandToSentences.checked = settings.expandToSentences;
+  form.mediaKeySnipEnabled.checked = settings.mediaKeySnipEnabled;
   form.serverPort.value = settings.serverPort;
   form.subfolder.value = settings.subfolder;
 
@@ -336,6 +338,7 @@ async function initSettings() {
     const updated = {
       windowSeconds: parseInt(form.windowSeconds.value),
       expandToSentences: form.expandToSentences.checked,
+      mediaKeySnipEnabled: form.mediaKeySnipEnabled.checked,
       serverPort: parseInt(form.serverPort.value),
       subfolder: form.subfolder.value,
       exportMode: form.querySelector('input[name="exportMode"]:checked').value,

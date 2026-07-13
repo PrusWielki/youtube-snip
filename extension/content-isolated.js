@@ -287,6 +287,9 @@ window.addEventListener("message", async (event) => {
       captionsPromiseResolver(currentTranscript);
       captionsPromiseResolver = null;
     }
+  } else if (event.data && event.data.type === "YT_SNIP_TRIGGER_SNIP") {
+    console.log("YouTube Snip: Triggering snip from page context message.");
+    performSnip();
   }
 });
 
@@ -483,6 +486,58 @@ chrome.runtime.onMessage.addListener((message) => {
 // Inject the main-world script to hook into YouTube's SPA navigation events and page scope variables
 function inject() {
   let attempts = 0;
+
+  // Hook Media Session API for headphone controls
+  try {
+    if (
+      navigator.mediaSession &&
+      typeof navigator.mediaSession.setActionHandler === "function"
+    ) {
+      let youtubeNextTrackHandler = null;
+      const originalSetActionHandler = navigator.mediaSession.setActionHandler;
+
+      navigator.mediaSession.setActionHandler = function (action, callback) {
+        if (action === "nexttrack") {
+          youtubeNextTrackHandler = callback;
+          console.log(
+            "YouTube Snip (Injected): Intercepted setActionHandler for 'nexttrack'.",
+          );
+          return;
+        }
+        return originalSetActionHandler.apply(this, arguments);
+      };
+
+      originalSetActionHandler.call(
+        navigator.mediaSession,
+        "nexttrack",
+        (details) => {
+          const configEl = document.getElementById("yt-snip-config");
+          const enabled = configEl
+            ? configEl.dataset.mediaKeySnipEnabled === "true"
+            : true;
+          if (enabled) {
+            console.log(
+              "YouTube Snip (Injected): Next track button pressed. Performing snip...",
+            );
+            window.postMessage({ type: "YT_SNIP_TRIGGER_SNIP" }, "*");
+          } else if (youtubeNextTrackHandler) {
+            console.log(
+              "YouTube Snip (Injected): Next track button pressed. Forwarding to YouTube's handler.",
+            );
+            youtubeNextTrackHandler(details);
+          }
+        },
+      );
+      console.log(
+        "YouTube Snip (Injected): MediaSession 'nexttrack' hook set up successfully.",
+      );
+    }
+  } catch (e) {
+    console.error(
+      "YouTube Snip (Injected): Failed to hook Media Session API:",
+      e,
+    );
+  }
 
   function parseTranscript(text, contentType) {
     if (contentType && contentType.includes("json")) {
@@ -864,6 +919,31 @@ function inject() {
     window.addEventListener("DOMContentLoaded", getCaptions);
   }
 }
+
+function syncSettingsToDOM() {
+  chrome.storage.local.get({ mediaKeySnipEnabled: true }, (config) => {
+    let configEl = document.getElementById("yt-snip-config");
+    if (!configEl) {
+      configEl = document.createElement("div");
+      configEl.id = "yt-snip-config";
+      configEl.style.display = "none";
+      (document.head || document.documentElement).appendChild(configEl);
+    }
+    configEl.dataset.mediaKeySnipEnabled = config.mediaKeySnipEnabled
+      ? "true"
+      : "false";
+  });
+}
+
+// Initial sync
+syncSettingsToDOM();
+
+// Keep in sync when settings change
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === "local" && changes.mediaKeySnipEnabled !== undefined) {
+    syncSettingsToDOM();
+  }
+});
 
 // Inject code to main world
 const script = document.createElement("script");
